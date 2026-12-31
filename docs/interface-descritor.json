@@ -1,0 +1,28 @@
+{
+  "nome": "agua-no-porao",
+  "tipo_interface": "IoT",
+  "secoes": [
+    "topo-onda",
+    "formulario",
+    "simulador",
+    "veredito"
+  ],
+  "header_nav": "topo-ondulado",
+  "cards": {
+    "geometria": "grade-3-sensores",
+    "raio": "18px",
+    "sombra": "suave",
+    "colunas": 3
+  },
+  "tipografia": {
+    "display": "Trebuchet",
+    "corpo": "Verdana",
+    "escala": "1.25"
+  },
+  "espacamento": {
+    "ritmo": "24px",
+    "container": "1240px"
+  },
+  "grafico": "barra-nivel",
+  "rolagem": "pagina-media"
+}

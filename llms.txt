@@ -1,0 +1,5 @@
+# Água no Porão
+
+ESP32 com sensor de nível e presença de água que avisa antes de o porão encher, com simulador completo sem hardware e histórico da noite.
+
+Fonte do caso: INMET via RadarAlerta e PIY, 21 e 22/12/2026; análise de mercado de 22/12/2026. Demonstração: https://manoelvictord.github.io/agua-no-porao/ Código: https://github.com/ManoelVictorD/agua-no-porao
