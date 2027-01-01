@@ -3,6 +3,7 @@
 // sinal de vida periodico e buzzer local mesmo sem rede.
 // Segredos de Wi-Fi ficam fora do repositorio, em secrets.h local.
 #include <Arduino.h>
+#include <esp_task_wdt.h>
 static const int PINO_PRESENCA = 27;
 static const int PINO_BUZZER = 26;
 static const int PINO_TRIGGER = 25;
@@ -25,6 +26,9 @@ void setup() {
   pinMode(PINO_TRIGGER, OUTPUT);
   pinMode(PINO_ECHO, INPUT);
   Serial.begin(115200);
+  // Watchdog de 30 s: loop travado reinicia o no em vez de calar o alarme.
+  esp_task_wdt_init(30, true);
+  esp_task_wdt_add(NULL);
 }
 void loop() {
   float nivel = lerNivelCm();
@@ -32,5 +36,6 @@ void loop() {
   bool alerta = molhado || (nivel >= 0 && nivel >= LIMIAR_CM);
   digitalWrite(PINO_BUZZER, alerta ? HIGH : LOW);
   Serial.printf("nivel_cm=%.1f presenca=%d alerta=%d heartbeat=1\n", nivel, molhado ? 1 : 0, alerta ? 1 : 0);
+  esp_task_wdt_reset();  // alimenta so depois de leitura e buzzer feitos
   delay(10000);
 }
